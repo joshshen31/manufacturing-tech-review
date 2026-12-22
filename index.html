@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>制造技术基础 A · 期末速记</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --ink:#1f2329; --sub:#646a73;
+  --line:#e7e9ee; --red:#d83931; --redbg:#fef1f0;
+  --blue:#1456f0; --bluebg:#eef3ff; --green:#1a7f37; --greenbg:#ecfdf3;
+  --orange:#b76e00; --orangebg:#fff7e8; --purple:#6b3fa0; --purplebg:#f5efff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  line-height:1.7;font-size:15px;padding-bottom:60px}
+header{background:linear-gradient(135deg,#1f2329,#3a4150);color:#fff;padding:22px 18px 18px}
+header h1{margin:0 0 6px;font-size:20px;font-weight:800}
+header p{margin:0;font-size:13px;color:#c4cad4}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:13px;color:var(--sub);text-decoration:none;padding:6px 12px;
+  border-radius:16px;background:#f0f1f4;font-weight:600}
+nav a.hot{background:var(--redbg);color:var(--red)}
+main{max-width:820px;margin:0 auto;padding:14px 14px 0}
+section{margin-bottom:18px}
+h2{font-size:18px;font-weight:800;margin:22px 2px 10px;display:flex;align-items:center;gap:8px}
+h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+  background:var(--ink);color:#fff;border-radius:8px;font-size:14px}
+h3{font-size:15px;font-weight:700;margin:16px 2px 8px;color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:10px}
+.q{font-weight:700;margin:0 0 6px;font-size:15px}
+.q::before{content:"Q";display:inline-block;background:var(--ink);color:#fff;font-size:11px;
+  border-radius:5px;padding:1px 5px;margin-right:7px;vertical-align:2px;font-weight:700}
+.a{margin:0;color:#2b2f36}
+.a p{margin:5px 0}
+ul,ol{margin:6px 0;padding-left:20px}
+li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin:0 3px}
+.t-red{background:var(--redbg);color:var(--red)}
+.t-blue{background:var(--bluebg);color:var(--blue)}
+.t-green{background:var(--greenbg);color:var(--green)}
+.t-orange{background:var(--orangebg);color:var(--orange)}
+.t-purple{background:var(--purplebg);color:var(--purple)}
+.hl{color:var(--red);font-weight:700}
+.hlb{color:var(--blue);font-weight:700}
+.hlg{color:var(--green);font-weight:700}
+.box{border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}
+.box.red{background:var(--redbg);border-left:3px solid var(--red)}
+.box.blue{background:var(--bluebg);border-left:3px solid var(--blue)}
+.box.green{background:var(--greenbg);border-left:3px solid var(--green)}
+.box.orange{background:var(--orangebg);border-left:3px solid var(--orange)}
+.box .bt{font-weight:800;display:block;margin-bottom:3px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;background:#fff;
+  border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f0f2f5;font-weight:700;white-space:nowrap}
+.formula{background:#1f2329;color:#e8eaed;border-radius:10px;padding:11px 13px;margin:8px 0;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13.5px;line-height:1.8;overflow-x:auto;white-space:nowrap}
+.formula .y{color:#ffd666}.formula .g{color:#7ee787}.formula .c{color:#8b949e}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.toc{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.toc a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;
+  text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
+.toc a span{display:block;font-size:12px;color:var(--sub);font-weight:400;margin-top:2px}
+.star{background:linear-gradient(135deg,#fff5f5,#ffe9e7);border:1px solid #f3c2be}
+.star h3{color:var(--red);margin-top:4px}
+.divider{height:1px;background:var(--line);margin:14px 2px}
+.small{font-size:12.5px;color:var(--sub)}
+.kouju{font-weight:700;color:var(--purple)}
+</style>
+</head>
+<body>
+<header>
+  <h1>制造技术基础 A · 期末急救速记</h1>
+  <p>热处理 / 铸造 / 压力加工 / 焊接 / 切削 / 传动链计算　·　考前快速过一遍</p>
+</header>
+
+<nav>
+  <a class="hot" href="#must">🔥 30分钟必背</a>
+  <a href="#heat">热处理</a>
+  <a href="#cast">铸造</a>
+  <a href="#press">压力加工</a>
+  <a href="#weld">焊接</a>
+  <a href="#cut">切削</a>
+  <a href="#gear">传动计算</a>
+</nav>
+
+<main>
+
+<!-- ============ 必背 ============ -->
+<section id="must">
+<h2><span class="no">★</span>考前 30 分钟高频点</h2>
+
+<div class="card star">
+<h3>最常考的“第一 / 最”</h3>
+<ul>
+<li>流动性最好：<span class="hl">灰铸铁、硅黄铜</span>；最差：<span class="hl">铸钢</span>。</li>
+<li>共晶成分 <span class="hl">w(C)=4.3%</span> 的铁碳合金铸造性最好。</li>
+<li>灰铸铁<span class="hlg">减振性好</span>→机床床身、机器底座。</li>
+<li>自由锻是生产<span class="hl">大型/特大型锻件</span>的唯一成形方法。</li>
+<li><span class="hlg">机夹可转位式车刀</span>应用最广；拉削用于<span class="hlg">大批量</span>生产。</li>
+<li>车削加工切削热主要由<span class="hl">切屑带走（50%~80%）</span>。</li>
+<li>冲压：冲孔以<span class="hlb">凸模</span>为基准，落料以<span class="hlb">凹模</span>为基准。</li>
+<li>弯曲圆弧方向应与板料纤维方向<span class="hl">垂直</span>。</li>
+</ul>
+</div>
+
+<div class="card star">
+<h3>必背公式</h3>
+<div class="formula">
+再结晶温度：<span class="y">T再 ≈ 0.4 T熔</span>(K)　（K = ℃ + 273）<br>
+拉深系数：<span class="y">m = d / D</span>，m 越小变形程度越大<br>
+切削三要素：<span class="y">v_c = πdn /(1000×60)</span>　<span class="y">f = v_f / n</span>　<span class="y">a_p =(d_m−d_w)/2</span><br>
+碳当量（16Mn）：<span class="y">C_E = C + Mn/6 + …</span>，&gt;0.45 焊接性差，厚板预热 150~250℃<br>
+传动转速：<span class="y">n_末 = n_电 × ∏主动轮齿数 / ∏从动轮齿数</span>
+</div>
+</div>
+
+<div class="card star">
+<h3>易混判断（选择/填空高频）</h3>
+<table>
+<tr><th>考点</th><th>结论</th></tr>
+<tr><td>液态+凝固收缩</td><td>产生<span class="hl">缩孔、缩松</span>的根本原因</td></tr>
+<tr><td>固态收缩</td><td>产生<span class="hl">铸造应力、变形、裂纹</span></td></tr>
+<tr><td>顺序凝固</td><td>防缩孔缩松，但<span class="hl">增大变形开裂倾向</span>；适合结晶温度范围<span class="hlb">窄</span>的合金</td></tr>
+<tr><td>同时凝固</td><td>减小内应力、防变形裂纹，但<span class="hl">易产生缩孔缩松</span></td></tr>
+<tr><td>热应力方向</td><td>薄壁（先冷）呈<span class="hlg">压应力</span>，厚壁（后冷）呈<span class="hl">拉应力</span></td></tr>
+<tr><td>热处理能否消除纤维组织</td><td><span class="hl">不能</span>，只有锻压（塑性变形）能改变纤维方向</td></tr>
+<tr><td>拉深模 / 冲裁模刃口</td><td>拉深模必须<span class="hlg">圆角</span>；冲裁模必须<span class="hl">锋利刃口</span></td></tr>
+<tr><td>顺铣 / 逆铣</td><td>顺铣刀具寿命长、表面质量好、利于夹紧；逆铣相反</td></tr>
+<tr><td>砂轮自锐后还要修整吗</td><td><span class="hl">要</span>，堵塞、磨粒脱落不均后须修整</td></tr>
+<tr><td>酸性 / 碱性焊条电源</td><td>酸性可交直流；碱性用<span class="hl">直流反接</span></td></tr>
+</table>
+</div>
+</section>
+
+<!-- ============ 热处理 ============ -->
+<section id="heat">
+<h2><span class="no">一</span>热处理篇</h2>
+<div class="card">
+<p class="q">什么是热处理？</p>
+<p class="a">将固态金属或合金在一定介质中<span class="hlb">加热、保温、冷却</span>，改变材料整体或表面组织，从而获得所需性能的工艺方法。</p>
+</div>
+</section>
+
+<!-- ============ 铸造 ============ -->
+<section id="cast">
+<h2><span class="no">二</span>铸造篇</h2>
+
+<div class="card">
+<p class="q">合金主要铸造性能</p>
+<p class="a"><span class="kouju">流动性、收缩性、偏析、吸气性。</span></p>
+</div>
+
+<div class="card">
+<p class="q">影响流动性的因素 / 测量方法 / 流动性差的缺陷</p>
+<ul>
+<li>因素：①合金种类 ②化学成分 ③杂质与含气量 ④浇注温度 ⑤充型压力（铸型条件、铸件结构）。</li>
+<li>测量：<span class="hlb">螺旋试样法</span>——浇入螺旋形标准型腔，测量充满的螺旋线长度，越长流动性越好。</li>
+<li>差则易产生<span class="hl">浇不足、冷隔</span>、气孔、夹渣等。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">充型能力及影响因素</p>
+<p class="a">液态合金充满铸型型腔，获得形状完整、轮廓清晰铸件的能力。主要影响：<span class="hlb">合金流动性、浇注温度、浇注压力、铸型与铸件结构</span>。</p>
+</div>
+
+<div class="card">
+<p class="q">收缩三阶段与对应缺陷</p>
+<table>
+<tr><th>收缩阶段</th><th>主要产生缺陷</th></tr>
+<tr><td>液态收缩 + 凝固收缩</td><td><span class="hl">缩孔、缩松</span>（根本原因）</td></tr>
+<tr><td>固态收缩</td><td><span class="hl">铸造应力、变形、裂纹</span></td></tr>
+</table>
+</div>
+
+<div class="card">
+<p class="q">热应力 vs 机械应力</p>
+<ul>
+<li><span class="hlb">热应力</span>：铸件各部分壁厚不均、冷却速度不同，同一时期收缩不一致而产生。<span class="hl">薄壁部分受压应力，厚壁部分受拉应力</span>。</li>
+<li><span class="hlb">机械应力（收缩应力）</span>：铸件冷却到弹性状态后，收缩受到铸型、型芯、浇冒口的机械阻碍而产生；落砂后可消除。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">消除残余铸造应力的方法</p>
+<p class="a">①采用<span class="hlg">同时凝固原则</span>；②<span class="hlg">去应力退火</span>；③改进铸件结构、造型工艺，避免牵制收缩，减小机械应力。</p>
+</div>
+
+<div class="card">
+<p class="q">气孔按气体来源分类</p>
+<p class="a"><span class="tag t-blue">侵入气孔</span><span class="tag t-green">析出气孔</span><span class="tag t-orange">反应气孔</span></p>
+</div>
+
+<div class="card">
+<p class="q">浇注位置选择原则</p>
+<ol>
+<li>重要工作面、主要加工面<span class="hl">朝下或侧立</span>；</li>
+<li>铸件大平面<span class="hl">朝下</span>（防夹砂、气孔）；</li>
+<li>薄壁大平面部分朝下、侧立或倾斜（防浇不足、冷隔）；</li>
+<li>厚大部分置于<span class="hl">上部</span>，便于安放冒口补缩。</li>
+</ol>
+</div>
+
+<div class="card">
+<p class="q">分型面选择原则</p>
+<ol>
+<li>尽量选在铸件<span class="hl">最大截面</span>处，便于起模；</li>
+<li>铸件全部或大部分置于同一砂箱，尤其<span class="hl">下箱</span>，保证精度；</li>
+<li>尽量减少砂箱（分型面）数量；</li>
+<li>分型面尽量为<span class="hl">平面、直面</span>；</li>
+<li>使活块、型芯数量最少；</li>
+<li>型芯与型腔尽量位于下箱，便于下芯、合箱与检验。</li>
+</ol>
+</div>
+
+<div class="grid2">
+<div class="box red">
+<span class="bt">顺序凝固（定向凝固）</span>
+用冒口补缩热节处金属液，用冷铁激冷远离冒口处；防<span class="hl">缩孔、缩松</span>。<br>
+缺点：<span class="hl">增加变形与开裂倾向</span>。<br>
+适用：结晶温度范围<span class="hlb">窄</span>的合金（如铸钢、可锻铸铁）。
+</div>
+<div class="box green">
+<span class="bt">同时凝固</span>
+浇口开在薄壁处使薄壁升温、减缓冷却；厚壁处放冷铁加快冷却，减小温差。<br>
+优点：减小内应力，防变形、裂纹。<br>
+缺点：中心易<span class="hl">缩孔、缩松</span>。
+</div>
+</div>
+
+<div class="card">
+<p class="q">手工造型按模样特征分类</p>
+<p class="a"><span class="kouju">整模、分模、活块、挖砂、刮板、三箱造型。</span></p>
+</div>
+
+<div class="card">
+<p class="q">常用特种铸造及应用</p>
+<table>
+<tr><th>方法</th><th>主要应用场合</th></tr>
+<tr><td>熔模铸造（失蜡）</td><td>高熔点、形状复杂的精密铸件，如<span class="hl">叶轮、刀具</span></td></tr>
+<tr><td>金属型铸造</td><td>铝、锌、镁、铜等<span class="hl">有色合金</span>铸件，可批量</td></tr>
+<tr><td>压力铸造 / 低压铸造</td><td>复杂、精密薄壁零件（压铸不可热处理）</td></tr>
+<tr><td>离心铸造</td><td><span class="hl">管类、套类</span>及对称回转体铸件</td></tr>
+</table>
+</div>
+
+<div class="card">
+<p class="q">熔模铸造工艺过程及特点</p>
+<p class="a">过程：<span class="hlb">制造蜡模 → 制耐火型壳（结壳）→ 脱蜡焙烧 → 浇注 → 脱壳清理</span>。</p>
+<ul>
+<li>无分型面，可生产形状极复杂铸件，尺寸精度高、表面光洁；</li>
+<li>能铸造各种合金，尤其高熔点难加工合金；</li>
+<li>工艺过程复杂、成本高，铸件大小受限制；生产批量基本不受限。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">铸件结构工艺性要点（改错/选择题）</p>
+<ul>
+<li>尽量<span class="hlg">不用或少用型芯、活块</span>；合理设计凸台、筋条、法兰，便于起模。</li>
+<li>垂直于分型面的非加工表面设<span class="hlg">结构斜度</span>。</li>
+<li>转角处用<span class="hlg">圆角过渡</span>，避免直角热节、应力集中。</li>
+<li>厚薄壁连接<span class="hlg">逐步过渡</span>，避免锐角连接。</li>
+<li>尽量避免曲面分型、避免挖砂造型。</li>
+<li>筋、辐应能自由收缩（如弯曲轮辐），防裂纹。</li>
+<li>型芯要安放稳固、排气通畅、便于清理；悬臂芯加芯撑或工艺孔。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">铸造工艺参数（画铸造工艺图）</p>
+<p class="a"><span class="tag t-blue">加工余量</span><span class="tag t-blue">拔模斜度</span><span class="tag t-blue">收缩率</span><span class="tag t-blue">型芯及芯头</span><span class="tag t-blue">铸造圆角</span>，另需确定浇注位置、分型面、浇注系统、冒口冷铁。</p>
+</div>
+
+<div class="box orange">
+<span class="bt">分型方案选择思路</span>
+优先让铸件<span class="hl">全部位于下箱</span>、造型简单、起模方便、型芯少、砂箱高度低、金属流动平稳；避免分型面过高导致充型不足。凸台妨碍起模时用活块、外型芯或改变分型面。
+</div>
+</section>
+
+<!-- ============ 压力加工 ============ -->
+<section id="press">
+<h2><span class="no">三</span>压力加工篇（锻压 + 冲压）</h2>
+
+<div class="card">
+<p class="q">加工硬化（形变强化）、消除方法、利弊</p>
+<ul>
+<li>定义：金属在<span class="hlb">冷态塑性变形</span>时，强度、硬度升高，塑性、韧性下降的现象。</li>
+<li>消除：<span class="hlg">再结晶退火</span>（加热到再结晶温度以上）。</li>
+<li>利：提高强度、硬度（强化金属，尤其不能热处理强化的材料）；弊：塑性下降、后续变形困难，易开裂，需中间退火。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">冷变形 / 热变形、再结晶温度判断</p>
+<div class="formula"><span class="y">T再 ≈ 0.4 T熔</span>(K)，T(K)=t(℃)+273<br>
+铅：T熔=327℃ → T再≈0.4×600=240K=<span class="y">−33℃</span>，常温为<span class="g">热变形</span><br>
+钨：T熔=3380℃ → T再≈0.4×3653=1461K=<span class="y">1188℃</span>，1000℃为<span class="r" style="color:#ff7b72">冷变形</span></div>
+<p class="small">判断依据：变形温度高于还是低于再结晶温度，而非是否加热。</p>
+</div>
+
+<div class="card">
+<p class="q">纤维组织（流线）及利用原则</p>
+<ul>
+<li>塑性变形时晶界杂质沿变形方向被拉长呈纤维状，形成<span class="hl">各向异性</span>。</li>
+<li>沿纤维方向强度、塑性、韧性较高；垂直方向较低。</li>
+<li>原则：使零件所受<span class="hlg">最大拉应力方向与纤维方向一致</span>，冲击力/切应力方向与纤维垂直；纤维沿零件轮廓连续分布最好。</li>
+<li><span class="hl">热处理不能消除</span>纤维组织，只有再次锻压（改变变形方向）才能改变其方向与形状。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">可锻性如何衡量</p>
+<p class="a">用金属的<span class="hlb">塑性</span>和<span class="hlb">变形抗力</span>综合衡量：塑性越好、变形抗力越小，可锻性越好。<span class="hlg">低碳钢 &gt; 高碳钢</span>；碳钢优于高合金钢。</p>
+</div>
+
+<div class="card">
+<p class="q">自由锻工序</p>
+<table>
+<tr><th>类别</th><th>工序</th></tr>
+<tr><td>基本工序</td><td>镦粗、拔长、冲孔、弯曲、扭转、切割（切断）</td></tr>
+<tr><td>辅助工序</td><td>压钳口、压肩（切肩）等</td></tr>
+<tr><td>精整工序</td><td>整形、平整端面等</td></tr>
+</table>
+<p class="small">自由锻可以锻出通孔；模锻一般不能直接锻出通孔（需冲孔连皮）。</p>
+</div>
+
+<div class="card">
+<p class="q">绘制锻件图三要素</p>
+<p class="a"><span class="tag t-red">敷料（余块）</span><span class="tag t-blue">加工余量</span><span class="tag t-green">锻件公差</span></p>
+</div>
+
+<div class="card">
+<p class="q">模锻模膛分类</p>
+<ul>
+<li><span class="hlb">模锻模膛</span>：预锻模膛、终锻模膛（终锻膛有飞边槽）。</li>
+<li><span class="hlb">制坯模膛</span>：拔长、滚压、弯曲、切断模膛等。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">落料 vs 冲孔</p>
+<table>
+<tr><th></th><th>被冲下部分</th><th>周边部分</th></tr>
+<tr><td><span class="hlb">落料</span></td><td class="hlg">是成品</td><td>是废料</td></tr>
+<tr><td><span class="hlb">冲孔</span></td><td class="hl">是废料</td><td>是成品（带孔件）</td></tr>
+</table>
+</div>
+
+<div class="card">
+<p class="q">冲压工序分类</p>
+<ul>
+<li><span class="hlb">分离工序</span>：落料、冲孔、切断、修整（切边）。</li>
+<li><span class="hlb">变形工序</span>：弯曲、拉深（拉延）、翻边、胀形、缩口等。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">拉深系数与变形程度</p>
+<div class="formula"><span class="y">m = d / D</span>（d 拉深后直径，D 坯料直径）<br>
+m <span class="hl">越小</span> → 变形程度<span class="hl">越大</span>，越易拉裂；m 过大则变形不足。</div>
+</div>
+
+<div class="card">
+<p class="q">凸、凹模刃口尺寸计算原则</p>
+<div class="box blue">
+<span class="bt">口诀：冲孔看凸模，落料看凹模</span>
+冲孔：凸模刃口尺寸取<span class="hlb">孔的尺寸</span>，凹模 = 凸模尺寸 + 双边间隙。<br>
+落料：凹模刃口尺寸取<span class="hlb">工件外形尺寸</span>，凸模 = 凹模尺寸 − 双边间隙。
+</div>
+<p class="small">冲裁间隙合理时，增大光亮带宽度可提高冲裁件断面质量。</p>
+</div>
+
+<div class="card">
+<p class="q">拉深凸凹模间隙过大/过小的影响</p>
+<table>
+<tr><th>间隙</th><th>后果</th></tr>
+<tr><td class="hl">过小</td><td>摩擦与挤压力大、壁厚过度变薄，易<span class="hl">拉裂</span>、模具磨损、表面擦伤</td></tr>
+<tr><td class="hl">过大</td><td>法兰区材料易失稳<span class="hl">起皱</span>，零件尺寸精度差</td></tr>
+</table>
+</div>
+
+<div class="card">
+<p class="q">防止拉深件拉裂的措施</p>
+<ol>
+<li>选用塑性好的材料；</li>
+<li>采用合理拉深系数，变形量大时<span class="hlg">多次拉深</span>并安排中间退火；</li>
+<li>凸、凹模采用合适圆角半径；</li>
+<li>合理润滑，减小摩擦阻力；</li>
+<li>使用压边圈防止起皱（压边力适当）；</li>
+<li>选取合理的凸凹模间隙。</li>
+</ol>
+</div>
+
+<div class="card">
+<p class="q">冲压模具分类及特点</p>
+<table>
+<tr><th>类型</th><th>特点与适用</th></tr>
+<tr><td>简单模（单工序模）</td><td>一次行程只完成一道工序；结构简单、制造易、成本低；效率低，适合小批量、形状简单件</td></tr>
+<tr><td>复合模</td><td>一次行程在<span class="hlb">同一工位</span>同时完成多道工序；精度、同轴度高；结构复杂、制造难，适合大批量高精度件</td></tr>
+<tr><td>级进模（连续模）</td><td>在不同工位连续完成多工序；<span class="hlg">生产效率极高</span>，易自动化；模具尺寸大、制造难度高</td></tr>
+</table>
+</div>
+
+<div class="card">
+<p class="q">自由锻件结构工艺性</p>
+<ul>
+<li><span class="hl">避免锥体和斜面结构</span>（需专用工具，成形困难）；</li>
+<li>几何体交接处不应形成空间曲线，尽量用平面、圆柱面交接；</li>
+<li>自由锻件上不设计加强筋、凸台、工字形截面；</li>
+<li>截面变化大的锻件采用<span class="hlg">组合连接</span>（锻—焊/装配）。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">四类典型锻件基本工序</p>
+<table>
+<tr><th>类别</th><th>常见件</th><th>基本工序</th></tr>
+<tr><td>盘类</td><td>齿轮、凸缘</td><td>镦粗（或拔长）、镦挤、冲孔</td></tr>
+<tr><td>轴杆类</td><td>传动轴、连杆</td><td>拔长（或镦粗+拔长）、切肩、拔长</td></tr>
+<tr><td>筒类</td><td>筒体</td><td>镦粗、冲孔、在心轴上拔长</td></tr>
+<tr><td>环类</td><td>圆环、法兰、齿圈</td><td>镦粗、冲孔、扩孔（芯轴扩孔）</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ============ 焊接 ============ -->
+<section id="weld">
+<h2><span class="no">四</span>焊接篇</h2>
+
+<div class="card">
+<p class="q">焊接方法三大类及常见方法</p>
+<table>
+<tr><th>大类</th><th>常用方法</th></tr>
+<tr><td><span class="hlb">熔化焊</span></td><td>手工电弧焊、气焊、埋弧焊、氩弧焊、CO₂气体保护焊、等离子弧焊、激光焊、爆炸焊</td></tr>
+<tr><td><span class="hlb">压力焊</span></td><td>电阻焊（点焊、缝焊、对焊）、摩擦焊、超声波焊、扩散焊</td></tr>
+<tr><td><span class="hlb">钎焊</span></td><td>硬钎焊、软钎焊</td></tr>
+</table>
+</div>
+
+<div class="card">
+<p class="q">影响焊接性的因素 / 碳当量</p>
+<ul>
+<li>主要是<span class="hlb">化学成分</span>，其中<span class="hl">碳的影响最大</span>；含碳量及碳当量越高，焊接性越差。</li>
+<li>16Mn 例（取成分上限）：C<sub>E</sub>≈0.20+1.60/6≈<span class="hl">0.47%</span>，焊接性较差；30mm 厚板常温焊接应<span class="hlg">焊前预热 150~250℃</span>，防止裂纹。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">酸性焊条 vs 碱性焊条</p>
+<table>
+<tr><th></th><th>酸性焊条</th><th>碱性（低氢）焊条</th></tr>
+<tr><td>电源</td><td>交、直流均可</td><td>主要<span class="hl">直流反接</span></td></tr>
+<tr><td>工艺性</td><td>电弧稳定、对水锈不敏感、脱渣容易、烟尘少</td><td>对水锈敏感、易产生气孔、脱渣较难</td></tr>
+<tr><td>焊缝性能</td><td>塑性、韧性、抗裂性较差</td><td><span class="hlg">塑性、韧性、抗裂性好</span>，综合性能高</td></tr>
+<tr><td>应用</td><td>一般结构</td><td>重要结构、合金钢、厚板</td></tr>
+</table>
+</div>
+
+<div class="card">
+<p class="q">直流正接 / 反接及应用</p>
+<div class="grid2">
+<div class="box blue"><span class="bt">正接（正极性）</span>焊件接电源<span class="hlb">正极</span>，焊条接负极。热量集中在焊件，熔深大，用于<span class="hlg">厚板、酸性焊条</span>。</div>
+<div class="box orange"><span class="bt">反接（反极性）</span>焊件接负极，焊条接正极。电弧稳定，用于<span class="hlg">薄板、碱性低氢焊条、低合金钢及铝合金</span>。</div>
+</div>
+</div>
+
+<div class="card">
+<p class="q">焊条组成及作用</p>
+<p class="a">焊条由<span class="hlb">焊芯</span>和<span class="hlb">药皮</span>组成。</p>
+<ul>
+<li>焊芯：<span class="hlg">导电、产生电弧、熔化后作为填充金属</span>。</li>
+<li>药皮：①稳弧、防飞溅；②造气、造渣保护；③脱氧、脱硫、脱磷、去氢；④渗合金、补充元素；⑤粘结与改善成形。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">焊接接头组织与性能</p>
+<ul>
+<li><span class="hlb">焊缝区</span>：铸态柱状晶，晶粒粗大、成分偏析；受药皮/焊剂保护与合金化，强度可等于或高于母材。</li>
+<li><span class="hl">熔合区</span>：焊缝与热影响区过渡区，成分和组织极不均匀，晶粒粗大，是接头最薄弱区域之一。</li>
+<li><span class="hlb">热影响区</span>：焊缝两侧因焊接热作用发生组织性能变化，包括过热区、正火（相变重结晶）区、部分相变区等；<span class="hl">过热区晶粒粗大、性能差</span>。</li>
+</ul>
+<div class="box green"><span class="bt">减小热影响区</span>在保证焊透与质量前提下，<span class="hlg">提高焊接速度、减小焊接电流/热输入</span>，避免长时间高温停留。</div>
+</div>
+
+<div class="card">
+<p class="q">防止焊接变形的工艺措施（焊前+焊后）</p>
+<ol>
+<li>设计上焊缝尽量少、短、对称，避免密集交叉；</li>
+<li>合理选择焊接顺序（如<span class="hlb">先短缝后长缝、先小后大、对称分散焊</span>）；</li>
+<li><span class="hlb">反变形法</span>：预先施加相反方向变形；</li>
+<li><span class="hlb">刚性固定法</span>：焊前夹紧固定；</li>
+<li>预热法（减小温差）、焊后去应力退火；</li>
+<li>锤击焊缝释放应力；焊后机械矫正或火焰矫正。</li>
+</ol>
+</div>
+
+<div class="card">
+<p class="q">常用焊接方法特点对比</p>
+<table>
+<tr><th>方法</th><th>热源/保护</th><th>特点与位置</th></tr>
+<tr><td>手工电弧焊</td><td>电弧热；药皮气-渣保护</td><td>灵活、全位置；设备简单，效率较低</td></tr>
+<tr><td>埋弧自动焊</td><td>电弧热；焊剂渣保护</td><td>电流大、熔深大、稳定高效、质量好、易自动化；适合<span class="hl">长直缝、大直径环缝、厚板平焊</span></td></tr>
+<tr><td>氩弧焊</td><td>电弧热；氩气保护</td><td>保护好、变形小、质量高；适合<span class="hl">不锈钢、铝、钛等有色及合金钢</span>，全位置</td></tr>
+<tr><td>CO₂气体保护焊</td><td>电弧热；CO₂气体</td><td>成本低、效率高、全位置、薄板中厚板均可；广泛用于汽车车身、工程机械、钢结构；<span class="hl">不宜焊有色金属</span></td></tr>
+<tr><td>电渣焊</td><td>熔渣电阻热</td><td>适合厚大工件<span class="hl">立焊</span>，可一次焊成</td></tr>
+<tr><td>电阻焊</td><td>电阻热；无外加保护</td><td>点焊、缝焊、对焊、凸焊；变形小、省材料、易自动化；耗电较大，焊前需清理</td></tr>
+<tr><td>钎焊</td><td>外加且低于母材熔点的热源；钎剂</td><td>母材不熔化、变形小；可焊异种金属及非金属；接头强度较低</td></tr>
+</table>
+</div>
+
+<div class="card">
+<p class="q">钎焊分类、特点与应用</p>
+<ul>
+<li><span class="hlb">软钎焊</span>：钎料熔点 <span class="hl">&lt;450℃</span>，接头强度一般低于 70 MPa（如锡焊），用于电子、薄板。</li>
+<li><span class="hlb">硬钎焊</span>：钎料熔点 <span class="hl">&gt;450℃</span>，强度可达约 500 MPa（铜基、银基钎料），用于刀具、管道、结构件。</li>
+<li>特点：加热温度低、母材组织性能变化小；工艺简单、变形小；可连接同种/异种金属、金属与非金属。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">钎焊与熔化焊比较</p>
+<table>
+<tr><th></th><th>钎焊</th><th>熔化焊</th></tr>
+<tr><td>母材</td><td><span class="hlg">不熔化</span>，仅钎料熔化</td><td>局部熔化并形成熔池</td></tr>
+<tr><td>结合机理</td><td>钎料毛细润湿、扩散</td><td>母材与填充金属熔合结晶</td></tr>
+<tr><td>变形/应力</td><td>小</td><td>较大</td></tr>
+<tr><td>接头强度/适用</td><td>较低，适合薄壁、精密、异种材料</td><td>强度高，适合厚大承力构件</td></tr>
+</table>
+</div>
+
+<div class="card">
+<p class="q">焊缝布置工艺性</p>
+<ul>
+<li>焊缝应便于焊接操作（焊条能伸到、便于翻转和探伤）；</li>
+<li><span class="hl">避开应力集中处和最大应力处</span>，避开加工面；</li>
+<li>焊缝尽量对称、分散，避免密集与交叉；</li>
+<li>尽量减少焊缝数量与长度；转角处避免焊缝，采用平缓过渡。</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 切削 ============ -->
+<section id="cut">
+<h2><span class="no">五</span>切削加工篇</h2>
+
+<div class="card">
+<p class="q">常用加工方法的主运动与进给运动</p>
+<table>
+<tr><th>机床</th><th>主运动</th><th>进给运动</th></tr>
+<tr><td>车床</td><td>工件旋转</td><td>车刀纵向/横向移动</td></tr>
+<tr><td>铣床</td><td>铣刀旋转</td><td>工件纵向、横向（及升降）移动</td></tr>
+<tr><td>钻床</td><td>钻头旋转</td><td>钻头轴向移动</td></tr>
+<tr><td>磨床</td><td>砂轮高速旋转</td><td>工件转动+往复移动、砂轮横向进给</td></tr>
+<tr><td>牛头刨床</td><td>刨刀往复直线</td><td>工件间歇横向移动</td></tr>
+</table>
+</div>
+
+<div class="card">
+<p class="q">切削用量三要素及计算</p>
+<p class="a"><span class="tag t-red">切削速度 v<sub>c</sub></span><span class="tag t-blue">进给量 f</span><span class="tag t-green">背吃刀量 a<sub>p</sub></span></p>
+<div class="formula">
+v_c = π d n /(1000×60)　(m/s)　　f = v_f / n　(mm/r)<br>
+a_p =(d_m − d_w)/2　(mm)<br>
+<span class="c">例：d=100，n=320 r/min，v_f=64 mm/min，毛坯100→成品94</span><br>
+v_c = 3.14×100×320/(1000×60) ≈ <span class="y">1.67 m/s</span><br>
+f = 64/320 = <span class="y">0.2 mm/r</span>　　a_p =(100−94)/2 = <span class="y">3 mm</span>
+</div>
+</div>
+
+<div class="card">
+<p class="q">刀具材料应具备的性能</p>
+<p class="a">高硬度与耐磨性；足够强度与韧性；高耐热性（红硬性）；良好化学稳定性；良好工艺性与经济性。</p>
+<table>
+<tr><th>材料</th><th>特点</th></tr>
+<tr><td>碳素/合金工具钢</td><td>硬度较高，但耐热温度低，用于低速手动刀具、丝锥板牙等</td></tr>
+<tr><td>高速钢（白钢）</td><td>强度、韧性、工艺性好，耐热性较好，可制造复杂刀具（钻头、铣刀、拉刀）</td></tr>
+<tr><td>硬质合金</td><td>硬度、耐磨性、耐热性高，允许高切削速度；但较脆、抗弯强度较低，多做刀片</td></tr>
+</table>
+</div>
+
+<div class="card">
+<p class="q">刀具切削部分的组成</p>
+<p class="a"><span class="kouju">三面两刃一尖：</span>前刀面、主后刀面、副后刀面；主切削刃、副切削刃；刀尖。</p>
+</div>
+
+<div class="card">
+<p class="q">刀具静止角度参考系与假定安装条件</p>
+<ul>
+<li>三个基准平面：<span class="hlb">基面 P<sub>r</sub>、切削平面 P<sub>s</sub>、正交平面 P<sub>o</sub></span>，两两垂直。</li>
+<li>假定条件：①刀尖对准工件<span class="hl">中心高</span>；②刀杆中心线垂直于工件轴线（进给方向）。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">前角、后角、主偏角、副偏角的作用</p>
+<table>
+<tr><th>角度</th><th>定义</th><th>作用/选用</th></tr>
+<tr><td class="hlb">前角 γ₀</td><td>前刀面与基面夹角</td><td>大则刀刃锋利、变形小、省力；过大则刃口强度低、散热差、寿命下降。<span class="hlg">精加工取大，粗加工取小</span></td></tr>
+<tr><td class="hlb">后角 α₀</td><td>主后刀面与切削平面夹角</td><td>减小后刀面与工件摩擦；精加工可取大些</td></tr>
+<tr><td class="hlb">主偏角 κ<sub>r</sub></td><td>主切削刃在基面上投影与进给方向夹角</td><td>减小主偏角可改善散热、提高刀尖强度与寿命，但径向力增大</td></tr>
+<tr><td class="hlb">副偏角 κ<sub>r</sub>′</td><td>副切削刃与已加工表面方向夹角</td><td>减小副偏角可降低残留高度、减小表面粗糙度</td></tr>
+</table>
+</div>
+
+<div class="card">
+<p class="q">刀具寿命 vs 刀具耐用度；磨损形式</p>
+<ul>
+<li><span class="hlb">刀具寿命</span>：新刀从投入切削到报废的总切削时间（含多次重磨）。</li>
+<li><span class="hlb">耐用度</span>：两次刃磨之间的净切削时间。</li>
+<li>磨损形式：<span class="tag t-orange">前刀面磨损（月牙洼）</span><span class="tag t-blue">后刀面磨损</span><span class="tag t-red">前后刀面同时磨损</span>。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">积屑瘤的成因、利弊与控制</p>
+<ul>
+<li>成因：切削<span class="hlb">塑性材料</span>、中等切削速度（切削温度约 300℃）、进给量较小、冷却润滑不足时，切屑底层金属冷焊黏结在刀刃附近。</li>
+<li>利：增大实际前角、减小切削力，保护刀刃，可用于<span class="hlg">粗加工</span>。</li>
+<li>弊：时生时灭，引起振动和尺寸波动，增大表面粗糙度，<span class="hl">精加工应避免</span>（提高/降低速度、加切削液、减小进给）。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">切屑种类</p>
+<table>
+<tr><th>类型</th><th>特点</th></tr>
+<tr><td>带状切屑</td><td>切削平稳、表面质量好，但需断屑</td></tr>
+<tr><td>节状（挤裂）切屑</td><td>背面有锯齿裂纹，波动较大</td></tr>
+<tr><td>单元（粒状）切屑</td><td>切削力波动大</td></tr>
+<tr><td class="hl">崩碎切屑</td><td>加工<span class="hl">脆性材料</span>（铸铁）时产生，切削力波动大、表面差</td></tr>
+</table>
+</div>
+
+<div class="card">
+<p class="q">切削热的传出比例</p>
+<p class="a">车削时主要由<span class="hl">切屑带走 50%~80%</span>，工件约 10%~40%，刀具约 3%~9%，周围介质约 1%。</p>
+</div>
+
+<div class="card">
+<p class="q">车削工艺特点</p>
+<ol>
+<li>易于保证各加工面间的位置精度（一次装夹加工回转面）；</li>
+<li>切削过程较平稳，可高速切削；</li>
+<li>适合有色金属精加工（磨削易堵塞砂轮）；</li>
+<li>刀具简单，制造、刃磨方便。</li>
+</ol>
+</div>
+
+<div class="card">
+<p class="q">钻孔“引偏”及减小措施</p>
+<ul>
+<li>引偏：钻头刚性、导向差，横刃定心差，导致孔轴线歪斜（钻床）或孔径扩大（车床工件旋转时）。</li>
+<li>措施：①先钻<span class="hlg">锥形定心孔（中心孔）</span>；②用钻套/钻模导向；③刃磨时使两主切削刃对称；④采用工件旋转方式、控制进给。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">顺铣 vs 逆铣（周铣）</p>
+<table>
+<tr><th></th><th>切削处铣刀旋转与进给方向</th><th>特点</th></tr>
+<tr><td><span class="hlb">逆铣</span></td><td class="hl">相反</td><td>刀齿滑移、磨损大，表面质量较差；工作台丝杠间隙时不易窜动，适合有间隙机床/粗加工</td></tr>
+<tr><td><span class="hlg">顺铣</span></td><td class="hlg">相同</td><td>刀具寿命长、表面质量好、利于夹紧；但水平分力可能拉动工作台，需丝杠螺母消隙机构</td></tr>
+</table>
+</div>
+
+<div class="card">
+<p class="q">磨削过程实质与工艺特点</p>
+<ul>
+<li>实质：磨粒对工件的<span class="hlb">切削、刻滑（耕犁）和抛光</span>综合作用。</li>
+<li>特点：精度高、表面粗糙度小；磨削温度高（易烧伤，需充分冷却）；砂轮有<span class="hlg">自锐性</span>；径向磨削力大；可加工各种材料，尤其<span class="hl">高硬度材料</span>（淬硬钢、硬质合金）。</li>
+</ul>
+</div>
+
+<div class="card">
+<p class="q">砂轮自锐性及修整</p>
+<p class="a">磨削中钝磨粒在切削力作用下自行破碎、脱落，露出新的锋利磨粒。但砂轮堵塞、磨粒脱落不均或外形失真后<span class="hl">仍需修整（整形+修锐）</span>，以保证加工精度与表面质量。</p>
+</div>
+
+<div class="card">
+<p class="q">切削加工结构工艺性（改错图高频）</p>
+<ul>
+<li>车削、磨削台阶轴设<span class="hlg">退刀槽/砂轮越程槽</span>。</li>
+<li>钻孔端面应与孔轴线<span class="hlg">垂直</span>，避免斜面/单边钻孔导致偏斜、断钻。</li>
+<li>铣削内凹槽的内圆角半径应等于（或略大于）<span class="hlg">标准立铣刀半径</span>，内角清边受刀具半径限制。</li>
+<li>同一平面上的凸台尽量<span class="hlg">等高</span>，一次走刀加工，减少走刀次数。</li>
+<li>同类结构要素（槽宽、圆角、孔径）尽量<span class="hlg">统一</span>，减少刀具规格与换刀。</li>
+<li>有位置精度要求的表面尽量在<span class="hlg">一次装夹</span>中加工；增设凸缘/加强结构提高装夹刚度。</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 传动链 ============ -->
+<section id="gear">
+<h2><span class="no">六</span>传动链转速计算（大题）</h2>
+
+<div class="card">
+<p class="q">通用解题三步</p>
+<div class="box blue">
+<span class="bt">① 列传动链</span>
+电机 → Ⅰ轴 → 各变速组（把每一组可啮合的齿轮副用大括号列出）→ … → 主轴。<br><br>
+<span class="bt">② 算转速级数</span>
+<span class="formula" style="margin:4px 0">Z = 各变速组传动比种数的乘积（×背轮/离合器分支数）</span>
+例：三联滑移齿轮(3) × 双联(2) = 6 级；3×3×2=18 级；3×2×2×2=24 级（按图实际数）。<br><br>
+<span class="bt">③ 算最高/最低转速</span>
+<span class="formula" style="margin:4px 0">n_max = n_电 × 每一组<span class="hlg">最大传动比</span>相乘<br>
+n_min = n_电 × 每一组<span class="hl">最小传动比</span>相乘</span>
+传动比 i = 主动轮齿数 / 从动轮齿数；带轮按直径比。
+</div>
+</div>
+
+<div class="card">
+<p class="q">示范（资料例1）</p>
+<p class="a small">电机 n=1440 r/min；Ⅰ→Ⅱ：42/50；Ⅱ→Ⅲ 三联：45/33、38/40、31/47；Ⅲ→主轴 双联：50/40、24/66。</p>
+<div class="formula">
+级数 Z = 3 × 2 = <span class="y">6 级</span><br>
+Ⅰ轴 n₁ = 1440×42/50 ≈ <span class="y">1209.6 r/min</span><br>
+n_max = 1440×(42/50)×(45/33)×(50/40) ≈ <span class="g">2061.8 r/min</span><br>
+n_min = 1440×(42/50)×(31/47)×(24/66) ≈ <span style="color:#ff7b72">290.1 r/min</span>
+</div>
+</div>
+
+<div class="box orange">
+<span class="bt">易错提醒</span>
+<ul style="margin:4px 0">
+<li>数清齿轮副：滑移齿轮组有几对就算几种传动比；离合器接合/脱开是两条分支，别漏乘。</li>
+<li>最高转速：每组都选“主动大齿/从动小齿”的最大比值；最低反之。</li>
+<li>带传动用直径 D 比，齿轮用齿数 z 比；结果单位 r/min。</li>
+<li>若题目给的是主轴转速数列，注意是否有定比传动（带轮、背轮）要全程乘入。</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 收尾 ============ -->
+<section>
+<div class="card" style="background:linear-gradient(135deg,#eef3ff,#f5efff);border-color:#d6e0ff">
+<p class="q" style="margin-bottom:8px">答题技巧</p>
+<ul>
+<li><span class="hlb">简答题</span>先写定义，再分点（①②③），关键词给全即可拿分，不用写长句。</li>
+<li><span class="hlb">改错题</span>按“结构斜度/圆角/退刀槽/减少型芯与活块/壁厚均匀/焊缝避开应力区”逐条对照。</li>
+<li><span class="hlb">计算题</span>写公式→代数据→带单位，即使最后数值错也有步骤分。</li>
+<li>传动链题先画/列出完整传动路线，再数级数，最后代最大最小齿比。</li>
+</ul>
+<p class="small" style="margin-top:8px">祝考试顺利，会的全对、蒙的全中。</p>
+</div>
+</section>
+
+</main>
+</body>
+</html>
